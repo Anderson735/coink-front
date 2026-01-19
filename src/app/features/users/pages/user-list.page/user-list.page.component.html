@@ -1,0 +1,42 @@
+<div class="container">
+  <h2>Gestión de Usuarios</h2>
+
+  <!-- FORMULARIO -->
+  <app-user-form
+    [user]="selectedUser"
+    (saved)="onSaved()">
+  </app-user-form>
+
+  <!-- TABLA -->
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Teléfono</th>
+        <th>Dirección</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.name }}</td>
+        <td>{{ u.phone }}</td>
+        <td>{{ u.addressText }}</td>
+        <td>
+          <button class="btn-primary" (click)="edit(u)">Editar</button>
+          <button class="btn-danger" (click)="askDelete(u.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- MODAL -->
+  <app-confirm-dialog
+    *ngIf="showConfirm"
+    title="Eliminar usuario"
+    message="¿Seguro que deseas eliminar este usuario?"
+    (confirm)="confirmDelete()"
+    (cancel)="cancelDelete()">
+  </app-confirm-dialog>
+</div>

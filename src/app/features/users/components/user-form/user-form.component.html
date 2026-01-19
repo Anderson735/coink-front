@@ -1,0 +1,11 @@
+<h3>Nuevo Usuario</h3>
+
+    <form (ngSubmit)="submit()">
+      <input [(ngModel)]="model.name" name="name" placeholder="Nombre" required />
+      <input [(ngModel)]="model.phone" name="phone" placeholder="Teléfono" required />
+      <input [(ngModel)]="model.countryId" name="countryId" type="number" placeholder="País" />
+      <input [(ngModel)]="model.departmentId" name="departmentId" type="number" placeholder="Departamento" />
+      <input [(ngModel)]="model.municipalityId" name="municipalityId" type="number" placeholder="Municipio" />
+      <input [(ngModel)]="model.addressText" name="addressText" placeholder="Dirección" />
+      <button type="submit">Guardar</button>
+    </form>
